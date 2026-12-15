@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" role="img" aria-labelledby="t">
+  <title id="t">Hahu Grooves seal</title>
+  <defs>
+    <path id="ring" d="M100 100 m-74 0 a74 74 0 1 1 148 0 a74 74 0 1 1 -148 0"/>
+  </defs>
+  <circle cx="100" cy="100" r="94" fill="none" stroke="currentColor" stroke-width="4"/>
+  <circle cx="100" cy="100" r="62" fill="none" stroke="currentColor" stroke-width="2.5"/>
+  <text font-family="Nunito, sans-serif" font-size="15" font-weight="800" letter-spacing="3" fill="currentColor">
+    <textPath href="#ring" startOffset="0">HAHU GROOVES • HERITAGE LEARNING • </textPath>
+  </text>
+  <text x="100" y="108" text-anchor="middle" font-family="Noto Sans Ethiopic, Abyssinica SIL, sans-serif" font-size="46" font-weight="700" fill="currentColor">ሀሁ</text>
+  <text x="100" y="138" text-anchor="middle" font-family="Dancing Script, cursive" font-size="26" font-weight="700" fill="currentColor">grooves</text>
+</svg>
