@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Gugut Grooves | Coming soon. Trace • Learn • Play</title>
-<meta name="description" content="Gugut Grooves is the first Amharic grooved handwriting series for little learners, guided by Gugut the owl. Sign up for launch news.">
+<title>Gugut Grooves | Coming soon</title>
+<meta name="description" content="Amharic grooved handwriting for little learners, guided by Gugut the owl. Trace • Learn • Play.">
 <meta property="og:title" content="Gugut Grooves | Coming soon">
 <meta property="og:description" content="Meet Gugut, your child’s eager learning friend. Trace • Learn • Play.">
 <meta property="og:url" content="https://gugutgrooves.com">
@@ -13,172 +13,73 @@
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@500;700&family=Nunito:wght@400;600;800&family=Noto+Sans+Ethiopic:wght@400;700&family=Dancing+Script:wght@700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@500;700&family=Nunito:wght@400;600;700&family=Noto+Sans+Ethiopic:wght@400;700&family=Dancing+Script:wght@700&display=swap" rel="stylesheet">
 <style>
-  :root{--cream:#FFF7ED;--brown:#8C5E3C;--pumpkin:#E8A26A;--leaf:#A8C686;--teal:#7FB7B3;--ink:#5A3A22}
+  :root{--cream:#FFF7ED;--brown:#8C5E3C;--pumpkin:#E8A26A;--leaf:#A8C686;--teal:#7FB7B3;--ink:#6B4A32}
   *{box-sizing:border-box;margin:0;padding:0}
-  html{scroll-behavior:smooth}
-  body{font-family:Nunito,"Noto Sans Ethiopic",system-ui,sans-serif;color:var(--ink);background:var(--cream);line-height:1.65;font-size:17px}
-  :lang(am) body, body:lang(am){font-family:"Noto Sans Ethiopic",Nunito,sans-serif}
-  h1,h2,h3{font-family:Quicksand,"Noto Sans Ethiopic",sans-serif;color:var(--brown);line-height:1.15}
-  a{color:inherit}
-  .wrap{max-width:1080px;margin:0 auto;padding:0 24px}
-  /* header */
-  header{padding:18px 0}
-  header .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px}
-  .logo{display:flex;align-items:center;gap:10px;text-decoration:none;font-family:Quicksand,sans-serif;font-weight:700;font-size:1.45rem;color:var(--brown);white-space:nowrap}
-  .logo .dot{width:38px;height:38px;border-radius:50%;background:var(--brown);display:grid;place-items:center;color:var(--cream);font-family:"Noto Sans Ethiopic",sans-serif;font-size:1rem}
-  .lang{display:flex;gap:4px;background:#fff;border:2px solid #F1E0CC;border-radius:999px;padding:4px}
-  .lang button{border:0;background:transparent;font:inherit;font-weight:800;font-size:.85rem;padding:6px 12px;border-radius:999px;cursor:pointer;color:var(--brown)}
-  .lang button[aria-pressed="true"]{background:var(--brown);color:var(--cream)}
-  .lang button:focus-visible{outline:3px solid var(--teal);outline-offset:2px}
-  /* hero */
-  .hero{display:grid;grid-template-columns:1.05fr .95fr;align-items:center;gap:32px;padding:32px 0 56px}
-  .badge{display:inline-block;background:var(--leaf);color:#3E5A25;font-weight:800;font-size:.8rem;letter-spacing:.08em;text-transform:uppercase;padding:6px 14px;border-radius:999px;margin-bottom:18px}
-  .hero h1{font-size:clamp(2.4rem,5.5vw,3.8rem);margin-bottom:16px;color:var(--brown)}
-  .hero h1 span{display:block}.hero h1 span+span{color:var(--pumpkin)}
-  .hero p.sub{font-size:1.2rem;max-width:30ch;margin-bottom:10px}
-  .tagline{font-family:Quicksand,sans-serif;font-weight:700;color:var(--teal);font-size:1.25rem;letter-spacing:.04em;margin-bottom:28px}
-  .art{position:relative}
-  .art{max-width:440px;margin:0 auto}.art img{width:100%;height:auto;display:block;border-radius:40px;border:6px solid #fff;box-shadow:0 20px 40px rgba(140,94,60,.18)}
-  .art .glyph{position:absolute;right:2%;top:16%;width:72px;height:72px;display:grid;place-items:center;border-radius:18px;background:linear-gradient(#D9A06E,#B57A4A);border:3px solid var(--brown);color:var(--cream);font-family:"Noto Sans Ethiopic",sans-serif;font-weight:700;font-size:2.4rem;box-shadow:0 0 0 10px rgba(255,227,184,.55),0 0 40px 18px rgba(255,214,160,.6);transform:rotate(8deg)}
-  .art::before{content:"";position:absolute;inset:-14px 24px 24px -14px;background:var(--leaf);opacity:.35;border-radius:44px;z-index:-1;transform:rotate(-4deg)}
-  /* form */
-  .notify{background:#fff;border:2px solid #F1E0CC;border-radius:24px;padding:22px;max-width:480px}
-  .notify p{font-size:.98rem;margin-bottom:14px}
-  .notify form{display:flex;gap:10px;flex-wrap:wrap}
-  .notify input[type=email]{flex:1 1 220px;padding:14px 18px;border:2px solid #EAD6C0;border-radius:999px;font:inherit;background:var(--cream);color:var(--ink)}
-  .notify input[type=email]:focus{outline:none;border-color:var(--teal)}
-  .btn{border:0;cursor:pointer;display:inline-block;padding:14px 26px;border-radius:999px;font-family:Quicksand,sans-serif;font-weight:700;font-size:1.05rem;text-decoration:none;transition:transform .15s,box-shadow .15s}
-  .btn-primary{background:var(--pumpkin);color:#4A2A12;box-shadow:0 4px 0 #C9814A}
-  .btn-primary:hover{transform:translateY(-2px);box-shadow:0 6px 0 #C9814A}
-  .btn-primary:active{transform:translateY(2px);box-shadow:0 2px 0 #C9814A}
-  .btn-primary:focus-visible{outline:3px solid var(--teal);outline-offset:3px}
-  .btn[disabled]{opacity:.6;cursor:wait}
-  .msg{margin-top:10px;font-weight:700}.msg:empty{display:none}
-  .msg.ok{color:#4E7A2E}.msg.err{color:#B4532A}
+  html,body{height:100%}
+  body{font-family:Nunito,"Noto Sans Ethiopic",system-ui,sans-serif;color:var(--ink);background:var(--cream);display:flex;flex-direction:column;min-height:100vh}
+  .lang{position:absolute;top:22px;right:26px;display:flex;gap:14px}
+  .lang button{border:0;background:none;font:inherit;font-size:.8rem;font-weight:700;letter-spacing:.08em;color:var(--brown);opacity:.45;cursor:pointer;padding:4px 0;border-bottom:2px solid transparent}
+  .lang button[aria-pressed="true"]{opacity:1;border-color:var(--pumpkin)}
+  .lang button:focus-visible{outline:2px solid var(--teal);outline-offset:3px}
+  main{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:72px 24px 40px}
+  .owl{width:min(260px,62vw);aspect-ratio:1;border-radius:50%;overflow:hidden;background:#E9D7BF;box-shadow:0 0 0 10px #fff,0 0 0 11px #F0E2D0,0 24px 50px rgba(140,94,60,.18);margin-bottom:40px}
+  .owl img{width:100%;height:100%;object-fit:cover;object-position:50% 8%;transform:scale(1.08);transform-origin:50% 30%}
+  .soon{font-size:.78rem;font-weight:700;letter-spacing:.32em;text-transform:uppercase;color:var(--teal);margin-bottom:14px}
+  h1{font-family:Quicksand,"Noto Sans Ethiopic",sans-serif;font-weight:700;font-size:clamp(2.6rem,7vw,4.2rem);color:var(--brown);line-height:1.05;letter-spacing:-.01em}
+  .tag{font-family:Quicksand,"Noto Sans Ethiopic",sans-serif;font-weight:500;font-size:1.15rem;color:var(--pumpkin);letter-spacing:.12em;margin:14px 0 36px}
+  form{display:flex;width:min(440px,100%);background:#fff;border:1.5px solid #EEDCC8;border-radius:999px;padding:6px;transition:border-color .2s}
+  form:focus-within{border-color:var(--pumpkin)}
+  input[type=email]{flex:1;min-width:0;border:0;background:none;font:inherit;font-size:1rem;padding:0 18px;color:var(--ink)}
+  input[type=email]:focus{outline:none}
+  input::placeholder{color:#B99C84}
+  button.cta{border:0;border-radius:999px;background:var(--pumpkin);color:#fff;font-family:Quicksand,"Noto Sans Ethiopic",sans-serif;font-weight:700;font-size:1rem;padding:13px 24px;cursor:pointer;white-space:nowrap;transition:background .2s}
+  button.cta:hover{background:#DC9157}
+  button.cta:focus-visible{outline:2px solid var(--teal);outline-offset:3px}
+  button.cta[disabled]{opacity:.6;cursor:wait}
   .hp{position:absolute;left:-9999px}
-  /* divider */
-  .divider{display:flex;justify-content:center;gap:10px;margin:8px 0 0}
-  .divider span{width:14px;height:14px;border-radius:50% 0;background:var(--leaf);transform:rotate(45deg)}
-  .divider span:nth-child(2){background:var(--pumpkin)}.divider span:nth-child(3){background:var(--teal)}
-  section{padding:64px 0}
-  section h2{font-size:clamp(1.8rem,3.6vw,2.4rem);text-align:center;margin-bottom:18px}
-  .about p{max-width:680px;margin:0 auto;text-align:center;font-size:1.12rem}
-  /* kit */
-  .kit .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:16px;margin-top:32px}
-  .kit .card{background:#fff;border-radius:22px;padding:22px;border:2px solid #F3E4D3;text-align:center}
-  .kit .icon{width:56px;height:56px;border-radius:50%;display:grid;place-items:center;margin:0 auto 10px;font-size:1.6rem;background:var(--cream)}
-  .kit .card:nth-child(3n+1) .icon{background:#FBE3CD}.kit .card:nth-child(3n+2) .icon{background:#E4EFD6}.kit .card:nth-child(3n) .icon{background:#DDEEEC}
-  .kit h3{font-size:1.08rem;margin-bottom:4px}
-  .kit .card p{font-size:.95rem}
-  .kit .lead{text-align:center;max-width:620px;margin:0 auto}
-  /* fidel strip */
-  .fidel{display:flex;justify-content:center;flex-wrap:wrap;gap:10px;margin-top:36px}
-  .fidel span{font-family:"Noto Sans Ethiopic",sans-serif;font-weight:700;font-size:1.6rem;width:56px;height:56px;display:grid;place-items:center;border-radius:14px;background:#fff;border:2px solid #EAD6C0;color:var(--brown);box-shadow:inset 0 -4px 0 #F3E4D3}
-  /* follow */
-  .follow{text-align:center}
-  .socials{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:18px}
-  .social{display:inline-flex;align-items:center;gap:8px;padding:12px 20px;border-radius:999px;border:2px solid var(--teal);color:#3F7B77;font-weight:800;text-decoration:none;background:#fff}
-  .social:hover{background:var(--teal);color:#fff}
-  .social svg{width:20px;height:20px}
-  /* footer */
-  footer{background:var(--brown);color:var(--cream);padding:44px 0 36px;margin-top:40px}
-  footer .wrap{display:flex;align-items:center;gap:24px;flex-wrap:wrap;justify-content:space-between}
-  .seal{display:flex;align-items:center;gap:18px}
-  .seal svg{width:96px;height:96px;color:var(--cream);flex:none}
-  .seal strong{display:block;font-family:Quicksand,sans-serif;font-size:1.1rem}
-  footer small{opacity:.8}
-  footer a{color:var(--cream)}
-  @media (max-width:480px){.logo{font-size:1.15rem}.logo .dot{width:32px;height:32px;font-size:.85rem}.notify .btn{width:100%}}
-  @media (max-width:820px){
-    .hero{grid-template-columns:1fr;text-align:center}
-    .hero p.sub{margin-left:auto;margin-right:auto}
-    .notify{margin:0 auto}
-    .art{max-width:320px;margin:0 auto;order:-1}
-  }
-  @media (prefers-reduced-motion:no-preference){
-    .art picture{display:block;animation:float 5s ease-in-out infinite}
-    @keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
-  }
+  .msg{margin-top:12px;font-size:.92rem;font-weight:600}.msg:empty{display:none}
+  .msg.ok{color:#5E8A3A}.msg.err{color:#B4532A}
+  .socials{display:flex;gap:14px;margin-top:30px}
+  .socials a{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;color:var(--brown);border:1.5px solid #E6D2BC;transition:all .2s}
+  .socials a:hover{background:var(--brown);color:var(--cream);border-color:var(--brown)}
+  .socials svg{width:19px;height:19px}
+  footer{display:flex;align-items:center;justify-content:center;text-align:left;gap:10px;flex-wrap:wrap;padding:0 24px 28px;font-size:.8rem;color:var(--brown);opacity:.75}
+  footer svg{width:34px;height:34px;color:var(--brown)}
+  @media (max-width:420px){button.cta{padding:12px 16px}}
 </style>
 </head>
 <body>
-<header>
-  <div class="wrap">
-    <a class="logo" href="/"><span class="dot" aria-hidden="true">ሀሁ</span>Gugut Grooves</a>
-    <div class="lang" role="group" aria-label="Language">
-      <button type="button" data-lang="en" aria-pressed="true">EN</button>
-      <button type="button" data-lang="pl" aria-pressed="false">PL</button>
-      <button type="button" data-lang="am" aria-pressed="false">አማ</button>
-    </div>
-  </div>
-</header>
+<div class="lang" role="group" aria-label="Language">
+  <button type="button" data-lang="en" aria-pressed="true">EN</button>
+  <button type="button" data-lang="pl" aria-pressed="false">PL</button>
+  <button type="button" data-lang="am" aria-pressed="false">አማ</button>
+</div>
 
 <main>
-  <div class="wrap hero">
-    <div>
-      <span class="badge" data-i18n="badge">Coming soon</span>
-      <h1><span data-i18n="h1a">Gugut Grooves</span><span data-i18n="h1b">Coming Soon</span></h1>
-      <p class="sub" data-i18n="sub">Meet Gugut, your child’s eager learning friend.</p>
-      <p class="tagline" data-i18n="tagline">Trace • Learn • Play</p>
-      <div class="notify" id="notify">
-        <p data-i18n="notifyCopy">Be the first to know when Gugut Grooves launches. Sign up for cozy updates, early access, and launch surprises.</p>
-        <form id="notify-form" action="https://formsubmit.co/hello@gugutgrooves.com" method="POST">
-          <label class="hp">Leave empty <input type="text" name="_honey" tabindex="-1" autocomplete="off"></label>
-          <input type="hidden" name="_subject" value="New Gugut Grooves sign-up">
-          <input type="hidden" name="_template" value="table">
-          <input type="hidden" name="_captcha" value="false">
-          <input type="hidden" name="language" id="lang-field" value="en">
-          <input type="email" name="email" required autocomplete="email" data-i18n-placeholder="emailPh" placeholder="Your email address" aria-label="Email address">
-          <button class="btn btn-primary" type="submit" data-i18n="cta">Notify Me</button>
-        </form>
-        <p class="msg" id="form-msg" role="status" aria-live="polite"></p>
-      </div>
-    </div>
-    <div class="art"><picture><source srcset="assets/gugut.webp" type="image/webp"><img src="assets/gugut.jpg" width="744" height="852" alt="Gugut the owl wearing a white shemma with a tibeb border and a golden ሀሁ shield"></picture><span class="glyph" aria-hidden="true">ሀ</span></div>
+  <div class="owl"><picture><source srcset="assets/gugut.webp" type="image/webp"><img src="assets/gugut.jpg" width="744" height="852" alt="Gugut the owl in a white shemma with a golden ሀሁ shield"></picture></div>
+  <p class="soon" data-i18n="soon">Coming soon</p>
+  <h1 data-i18n="name">Gugut Grooves</h1>
+  <p class="tag" data-i18n="tag">Trace • Learn • Play</p>
+  <form id="notify-form" action="https://formsubmit.co/hello@gugutgrooves.com" method="POST">
+    <label class="hp">Leave empty <input type="text" name="_honey" tabindex="-1" autocomplete="off"></label>
+    <input type="hidden" name="_subject" value="New Gugut Grooves sign-up">
+    <input type="hidden" name="_captcha" value="false">
+    <input type="hidden" name="language" id="lang-field" value="en">
+    <input type="email" name="email" required autocomplete="email" data-i18n-placeholder="emailPh" placeholder="Your email" aria-label="Email address">
+    <button class="cta" type="submit" data-i18n="cta">Notify Me</button>
+  </form>
+  <p class="msg" id="form-msg" role="status" aria-live="polite"></p>
+  <div class="socials">
+    <a href="https://www.instagram.com/gugutgrooves" target="_blank" rel="noopener" aria-label="Instagram @gugutgrooves"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg></a>
+    <a href="https://www.tiktok.com/@gugutgrooves" target="_blank" rel="noopener" aria-label="TikTok @gugutgrooves"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16 3c.3 2.3 1.8 3.9 4 4.1v3.1c-1.5 0-2.9-.5-4-1.3v6.4A5.7 5.7 0 1 1 10.3 9.6v3.2a2.6 2.6 0 1 0 2.6 2.5V3H16z"/></svg></a>
+    <a href="mailto:hello@gugutgrooves.com" aria-label="Email hello@gugutgrooves.com"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M4 7l8 6 8-6"/></svg></a>
   </div>
-
-  <div class="divider" aria-hidden="true"><span></span><span></span><span></span></div>
-
-  <section class="about" id="about">
-    <div class="wrap">
-      <h2 data-i18n="aboutH">One groove at a time</h2>
-      <p data-i18n="aboutP">Gugut Grooves is the first Amharic grooved handwriting series for little learners, guided by Gugut, a tiny, eager owl who loves tracing Fidel letters. We’re building heritage learning that feels warm, gentle, and playful, one groove at a time.</p>
-      <div class="fidel" aria-hidden="true"><span>ሀ</span><span>ሁ</span><span>ሂ</span><span>ሃ</span><span>ሄ</span><span>ህ</span><span>ሆ</span></div>
-    </div>
-  </section>
-
-  <section class="kit" id="kit">
-    <div class="wrap">
-      <h2 data-i18n="kitH">Book 1: Grooved Handwriting Kit</h2>
-      <p class="lead" data-i18n="kitP">A reusable grooved Fidel tracing book made for little hands.</p>
-      <div class="grid">
-        <div class="card"><div class="icon" aria-hidden="true">📖</div><h3 data-i18n="k1h">Grooved Fidel book</h3><p data-i18n="k1p">Little fingers and pens follow the grooves, again and again.</p></div>
-        <div class="card"><div class="icon" aria-hidden="true">✨</div><h3 data-i18n="k2h">Magic disappearing ink</h3><p data-i18n="k2p">2 pens and 20 refills. The ink fades so every page can be traced again.</p></div>
-        <div class="card"><div class="icon" aria-hidden="true">✋</div><h3 data-i18n="k3h">Silicone pencil grip</h3><p data-i18n="k3p">An ergonomic grip that helps build a confident, comfortable hold.</p></div>
-        <div class="card"><div class="icon" aria-hidden="true">🌍</div><h3 data-i18n="k4h">Trilingual guide</h3><p data-i18n="k4p">Amharic, Polish and English, for families wherever they are.</p></div>
-        <div class="card"><div class="icon" aria-hidden="true">🦉</div><h3 data-i18n="k5h">Videos with Gugut</h3><p data-i18n="k5p">Scan the QR codes to watch Gugut show each letter’s sound and strokes.</p></div>
-      </div>
-    </div>
-  </section>
-
-  <section class="follow" id="follow">
-    <div class="wrap">
-      <h2 data-i18n="followH">Follow Gugut</h2>
-      <p data-i18n="followP">Short videos, Fidel games and behind-the-scenes peeks.</p>
-      <div class="socials">
-        <a class="social" href="https://www.instagram.com/gugutgrooves" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg>@gugutgrooves</a>
-        <a class="social" href="https://www.tiktok.com/@gugutgrooves" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16 3c.3 2.3 1.8 3.9 4 4.1v3.1c-1.5 0-2.9-.5-4-1.3v6.4A5.7 5.7 0 1 1 10.3 9.6v3.2a2.6 2.6 0 1 0 2.6 2.5V3H16z"/></svg>TikTok</a>
-      </div>
-    </div>
-  </section>
 </main>
 
 <footer>
-  <div class="wrap">
-    <div class="seal">
-      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" role="img" aria-labelledby="seal-t">
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" role="img" aria-labelledby="seal-t">
   <title id="seal-t">Hahu Grooves seal</title>
   <defs>
     <path id="seal-ring" d="M100 100 m-74 0 a74 74 0 1 1 148 0 a74 74 0 1 1 -148 0"/>
@@ -191,78 +92,29 @@
   <text x="100" y="108" text-anchor="middle" font-family="Noto Sans Ethiopic, Abyssinica SIL, sans-serif" font-size="46" font-weight="700" fill="currentColor">ሀሁ</text>
   <text x="100" y="138" text-anchor="middle" font-family="Dancing Script, cursive" font-size="26" font-weight="700" fill="currentColor">grooves</text>
 </svg>
-      <div><strong data-i18n="footBrand">A Hahu Grooves brand</strong><span data-i18n="footLine">Heritage learning, made gentle.</span></div>
-    </div>
-    <small>© <span id="y">2026</span> Hahu Grooves · <a href="mailto:hello@gugutgrooves.com">hello@gugutgrooves.com</a></small>
-  </div>
+  <span data-i18n="foot">A Hahu Grooves brand · Heritage learning, made gentle.</span>
 </footer>
 
 <script>
 const T={
- en:{badge:"Coming soon",h1a:"Gugut Grooves",h1b:"Coming Soon",sub:"Meet Gugut, your child’s eager learning friend.",tagline:"Trace • Learn • Play",
-  notifyCopy:"Be the first to know when Gugut Grooves launches. Sign up for cozy updates, early access, and launch surprises.",emailPh:"Your email address",cta:"Notify Me",
-  ok:"Thank you! Gugut will let you know as soon as we launch.",err:"Something went wrong. Please try again, or email hello@gugutgrooves.com.",sending:"Sending…",
-  aboutH:"One groove at a time",aboutP:"Gugut Grooves is the first Amharic grooved handwriting series for little learners, guided by Gugut, a tiny, eager owl who loves tracing Fidel letters. We’re building heritage learning that feels warm, gentle, and playful, one groove at a time.",
-  kitH:"Book 1: Grooved Handwriting Kit",kitP:"A reusable grooved Fidel tracing book made for little hands.",
-  k1h:"Grooved Fidel book",k1p:"Little fingers and pens follow the grooves, again and again.",
-  k2h:"Magic disappearing ink",k2p:"2 pens and 20 refills. The ink fades so every page can be traced again.",
-  k3h:"Silicone pencil grip",k3p:"An ergonomic grip that helps build a confident, comfortable hold.",
-  k4h:"Trilingual guide",k4p:"Amharic, Polish and English, for families wherever they are.",
-  k5h:"Videos with Gugut",k5p:"Scan the QR codes to watch Gugut show each letter’s sound and strokes.",
-  followH:"Follow Gugut",followP:"Short videos, Fidel games and behind-the-scenes peeks.",
-  footBrand:"A Hahu Grooves brand",footLine:"Heritage learning, made gentle."},
- pl:{badge:"Już wkrótce",h1a:"Gugut Grooves",h1b:"Już wkrótce",sub:"Poznaj Guguta, ciekawskiego przyjaciela Twojego dziecka w nauce.",tagline:"Rysuj po śladzie • Ucz się • Baw się",
-  notifyCopy:"Dowiedz się pierwszy, kiedy wystartuje Gugut Grooves. Zapisz się, aby otrzymywać przytulne nowości, wcześniejszy dostęp i niespodzianki na start.",emailPh:"Twój adres e-mail",cta:"Powiadom mnie",
-  ok:"Dziękujemy! Gugut da Ci znać, gdy tylko wystartujemy.",err:"Coś poszło nie tak. Spróbuj ponownie lub napisz na hello@gugutgrooves.com.",sending:"Wysyłanie…",
-  aboutH:"Rowek po rowku",aboutP:"Gugut Grooves to pierwsza seria do nauki pisania po amharsku z wyżłobionymi literami dla najmłodszych. Prowadzi ją Gugut, mała, ciekawska sówka, która uwielbia rysować litery Fidel. Tworzymy naukę dziedzictwa, która jest ciepła, łagodna i radosna, rowek po rowku.",
-  kitH:"Książka 1: Zestaw do nauki pisania",kitP:"Wielorazowa książka z wyżłobionymi literami Fidel, stworzona dla małych rączek.",
-  k1h:"Książka z rowkami Fidel",k1p:"Małe palce i pisaki podążają za rowkami, raz za razem.",
-  k2h:"Magiczny znikający atrament",k2p:"2 pisaki i 20 wkładów. Atrament znika, więc każdą stronę można ćwiczyć od nowa.",
-  k3h:"Silikonowy uchwyt",k3p:"Ergonomiczny uchwyt, który pomaga pewnie i wygodnie trzymać pisak.",
-  k4h:"Przewodnik w trzech językach",k4p:"Po amharsku, polsku i angielsku, dla rodzin, gdziekolwiek są.",
-  k5h:"Filmy z Gugutem",k5p:"Zeskanuj kody QR i zobacz, jak Gugut pokazuje dźwięk i kolejność kresek każdej litery.",
-  followH:"Obserwuj Guguta",followP:"Krótkie filmy, gry z literami Fidel i kulisy powstawania.",
-  footBrand:"Marka Hahu Grooves",footLine:"Nauka dziedzictwa, z czułością."},
- am:{badge:"በቅርቡ ይመጣል",h1a:"ጉጉት ግሩቭስ",h1b:"በቅርቡ ይመጣል",sub:"የልጅዎን ጉጉ የትምህርት ጓደኛ ጉጉትን ይተዋወቁ።",tagline:"ይከተሉ • ይማሩ • ይጫወቱ",
-  notifyCopy:"ጉጉት ግሩቭስ ሲጀመር የመጀመሪያው ይሁኑ። ለሞቅ ያሉ ዜናዎች፣ ቀድሞ ለመድረስ እና ለመክፈቻ ስጦታዎች ይመዝገቡ።",emailPh:"የኢሜይል አድራሻዎ",cta:"አሳውቁኝ",
-  ok:"እናመሰግናለን! ልክ እንደጀመርን ጉጉት ያሳውቅዎታል።",err:"ችግር ተፈጥሯል። እባክዎ እንደገና ይሞክሩ ወይም ወደ hello@gugutgrooves.com ይጻፉ።",sending:"በመላክ ላይ…",
-  aboutH:"አንድ በአንድ፣ ቀስ በቀስ",aboutP:"ጉጉት ግሩቭስ ለትናንሽ ተማሪዎች የተዘጋጀ የመጀመሪያው የአማርኛ ጎድጓዳ የእጅ ጽሑፍ መለማመጃ ተከታታይ ነው። የሚመራውም ፊደል መከተል በጣም የሚወደው ትንሹ ጉጉ ጉጉት ነው። ሞቅ ያለ፣ ለስላሳ እና አዝናኝ የቅርስ ትምህርት እየገነባን ነው።",
-  kitH:"መጽሐፍ 1፦ የእጅ ጽሑፍ መለማመጃ ኪት",kitP:"ለትናንሽ እጆች የተሠራ፣ ደጋግሞ የሚያገለግል ጎድጓዳ የፊደል መለማመጃ መጽሐፍ።",
-  k1h:"ጎድጓዳ የፊደል መጽሐፍ",k1p:"ትናንሽ ጣቶችና እስክሪብቶዎች ጎድጓዱን ደጋግመው ይከተላሉ።",
-  k2h:"የሚጠፋ አስማታዊ ቀለም",k2p:"2 እስክሪብቶዎችና 20 መሙያዎች። ቀለሙ ስለሚጠፋ እያንዳንዱን ገጽ ደጋግሞ መለማመድ ይቻላል።",
-  k3h:"የሲሊኮን መያዣ",k3p:"እስክሪብቶን በምቾትና በእርግጠኝነት ለመያዝ የሚረዳ መያዣ።",
-  k4h:"በሦስት ቋንቋ መመሪያ",k4p:"በአማርኛ፣ በፖላንድኛ እና በእንግሊዝኛ፣ የትም ላሉ ቤተሰቦች።",
-  k5h:"ቪዲዮዎች ከጉጉት ጋር",k5p:"የQR ኮዶቹን ይቃኙና ጉጉት የእያንዳንዱን ፊደል ድምፅና አጻጻፍ ሲያሳይ ይመልከቱ።",
-  followH:"ጉጉትን ይከተሉ",followP:"አጫጭር ቪዲዮዎች፣ የፊደል ጨዋታዎች እና ከመድረክ ጀርባ።",
-  footBrand:"የሀሁ ግሩቭስ ብራንድ",footLine:"የቅርስ ትምህርት፣ በለስላሳ መንገድ።"}
+ en:{soon:"Coming soon",name:"Gugut Grooves",tag:"Trace • Learn • Play",emailPh:"Your email",cta:"Notify Me",sending:"Sending…",ok:"Thank you! Gugut will let you know.",err:"Something went wrong. Please try again.",foot:"A Hahu Grooves brand · Heritage learning, made gentle."},
+ pl:{soon:"Już wkrótce",name:"Gugut Grooves",tag:"Rysuj • Ucz się • Baw się",emailPh:"Twój e-mail",cta:"Powiadom mnie",sending:"Wysyłanie…",ok:"Dziękujemy! Gugut da Ci znać.",err:"Coś poszło nie tak. Spróbuj ponownie.",foot:"Marka Hahu Grooves · Nauka dziedzictwa, z czułością."},
+ am:{soon:"በቅርቡ",name:"ጉጉት ግሩቭስ",tag:"ይከተሉ • ይማሩ • ይጫወቱ",emailPh:"ኢሜይልዎ",cta:"አሳውቁኝ",sending:"በመላክ ላይ…",ok:"እናመሰግናለን! ጉጉት ያሳውቅዎታል።",err:"ችግር ተፈጥሯል። እባክዎ እንደገና ይሞክሩ።",foot:"የሀሁ ግሩቭስ ብራንድ · የቅርስ ትምህርት፣ በለስላሳ መንገድ።"}
 };
 let cur="en";
-function setLang(l){
-  cur=T[l]?l:"en";const d=T[cur];
-  document.documentElement.lang=cur;
-  document.querySelectorAll("[data-i18n]").forEach(e=>{const k=e.dataset.i18n;if(d[k])e.textContent=d[k]});
-  document.querySelectorAll("[data-i18n-placeholder]").forEach(e=>{e.placeholder=d[e.dataset.i18nPlaceholder]});
-  document.querySelectorAll(".lang button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.lang===cur));
-  document.getElementById("lang-field").value=cur;
-  try{localStorage.setItem("gg-lang",cur)}catch(e){}
-}
+function setLang(l){cur=T[l]?l:"en";const d=T[cur];document.documentElement.lang=cur;
+ document.querySelectorAll("[data-i18n]").forEach(e=>{const k=e.dataset.i18n;if(d[k])e.textContent=d[k]});
+ document.querySelectorAll("[data-i18n-placeholder]").forEach(e=>{e.placeholder=d[e.dataset.i18nPlaceholder]});
+ document.querySelectorAll(".lang button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.lang===cur));
+ document.getElementById("lang-field").value=cur;try{localStorage.setItem("gg-lang",cur)}catch(e){}}
 document.querySelectorAll(".lang button").forEach(b=>b.addEventListener("click",()=>setLang(b.dataset.lang)));
 let saved=null;try{saved=localStorage.getItem("gg-lang")}catch(e){}
-const nav=(navigator.language||"en").slice(0,2);
-setLang(saved||(T[nav]?nav:"en"));
-document.getElementById("y").textContent=new Date().getFullYear();
-
+const nav=(navigator.language||"en").slice(0,2);setLang(saved||(T[nav]?nav:"en"));
 const f=document.getElementById("notify-form"),m=document.getElementById("form-msg");
-f.addEventListener("submit",async ev=>{
-  ev.preventDefault();
-  const btn=f.querySelector("button");btn.disabled=true;m.className="msg";m.textContent=T[cur].sending;
-  try{
-    const r=await fetch(f.action.replace("formsubmit.co/","formsubmit.co/ajax/"),{method:"POST",headers:{Accept:"application/json"},body:new FormData(f)});
-    if(!r.ok)throw 0;
-    m.className="msg ok";m.textContent=T[cur].ok;f.reset();document.getElementById("lang-field").value=cur;
-  }catch(e){m.className="msg err";m.textContent=T[cur].err}
-  btn.disabled=false;
-});
+f.addEventListener("submit",async ev=>{ev.preventDefault();const btn=f.querySelector("button");btn.disabled=true;m.className="msg";m.textContent=T[cur].sending;
+ try{const r=await fetch(f.action.replace("formsubmit.co/","formsubmit.co/ajax/"),{method:"POST",headers:{Accept:"application/json"},body:new FormData(f)});if(!r.ok)throw 0;
+ m.className="msg ok";m.textContent=T[cur].ok;f.reset();document.getElementById("lang-field").value=cur}catch(e){m.className="msg err";m.textContent=T[cur].err}
+ btn.disabled=false});
 </script>
 </body>
 </html>
