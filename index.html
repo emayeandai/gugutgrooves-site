@@ -38,7 +38,7 @@
   button.cta:hover{background:#DC9157}
   button.cta:focus-visible{outline:2px solid var(--teal);outline-offset:3px}
   button.cta[disabled]{opacity:.6;cursor:wait}
-  .hp{position:absolute;left:-9999px}
+  .fine{margin-top:10px;font-size:.78rem;opacity:.6}
   .msg{margin-top:12px;font-size:.92rem;font-weight:600}.msg:empty{display:none}
   .msg.ok{color:#5E8A3A}.msg.err{color:#B4532A}
   .socials{display:flex;gap:14px;margin-top:30px}
@@ -62,14 +62,12 @@
   <p class="soon" data-i18n="soon">Coming soon</p>
   <h1 data-i18n="name">Gugut Grooves</h1>
   <p class="tag" data-i18n="tag">Trace • Learn • Play</p>
-  <form id="notify-form" action="https://formsubmit.co/hello@gugutgrooves.com" method="POST">
-    <label class="hp">Leave empty <input type="text" name="_honey" tabindex="-1" autocomplete="off"></label>
-    <input type="hidden" name="_subject" value="New Gugut Grooves sign-up">
-    <input type="hidden" name="_captcha" value="false">
-    <input type="hidden" name="language" id="lang-field" value="en">
-    <input type="email" name="email" required autocomplete="email" data-i18n-placeholder="emailPh" placeholder="Your email" aria-label="Email address">
+  <form id="notify-form" action="https://docs.google.com/forms/d/e/1FAIpQLSdRCBF4qnwNx_qaxxTRCK50pj5Ma4TqKGRKrMuO3m1APnxfqw/formResponse" method="POST">
+    <input type="hidden" name="entry.789495783" id="lang-field" value="en">
+    <input type="email" name="entry.1043835345" required autocomplete="email" data-i18n-placeholder="emailPh" placeholder="Your email" aria-label="Email address">
     <button class="cta" type="submit" data-i18n="cta">Notify Me</button>
   </form>
+  <p class="fine" data-i18n="fine">Only Gugut news. Unsubscribe anytime.</p>
   <p class="msg" id="form-msg" role="status" aria-live="polite"></p>
   <div class="socials">
     <a href="https://www.instagram.com/gugutgrooves" target="_blank" rel="noopener" aria-label="Instagram @gugutgrooves"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg></a>
@@ -97,9 +95,9 @@
 
 <script>
 const T={
- en:{soon:"Coming soon",name:"Gugut Grooves",tag:"Trace • Learn • Play",emailPh:"Your email",cta:"Notify Me",sending:"Sending…",ok:"Thank you! Gugut will let you know.",err:"Something went wrong. Please try again.",foot:"A Hahu Grooves brand · Heritage learning, made gentle."},
- pl:{soon:"Już wkrótce",name:"Gugut Grooves",tag:"Rysuj • Ucz się • Baw się",emailPh:"Twój e-mail",cta:"Powiadom mnie",sending:"Wysyłanie…",ok:"Dziękujemy! Gugut da Ci znać.",err:"Coś poszło nie tak. Spróbuj ponownie.",foot:"Marka Hahu Grooves · Nauka dziedzictwa, z czułością."},
- am:{soon:"በቅርቡ",name:"ጉጉት ግሩቭስ",tag:"ይከተሉ • ይማሩ • ይጫወቱ",emailPh:"ኢሜይልዎ",cta:"አሳውቁኝ",sending:"በመላክ ላይ…",ok:"እናመሰግናለን! ጉጉት ያሳውቅዎታል።",err:"ችግር ተፈጥሯል። እባክዎ እንደገና ይሞክሩ።",foot:"የሀሁ ግሩቭስ ብራንድ · የቅርስ ትምህርት፣ በለስላሳ መንገድ።"}
+ en:{soon:"Coming soon",name:"Gugut Grooves",tag:"Trace • Learn • Play",emailPh:"Your email",cta:"Notify Me",sending:"Sending…",ok:"Thank you! Gugut will let you know.",err:"Something went wrong. Please try again.",foot:"A Hahu Grooves brand · Heritage learning, made gentle.",fine:"Only Gugut news. Unsubscribe anytime."},
+ pl:{soon:"Już wkrótce",name:"Gugut Grooves",tag:"Rysuj • Ucz się • Baw się",emailPh:"Twój e-mail",cta:"Powiadom mnie",sending:"Wysyłanie…",ok:"Dziękujemy! Gugut da Ci znać.",err:"Coś poszło nie tak. Spróbuj ponownie.",foot:"Marka Hahu Grooves · Nauka dziedzictwa, z czułością.",fine:"Tylko nowości od Guguta. Wypisz się w każdej chwili."},
+ am:{soon:"በቅርቡ",name:"ጉጉት ግሩቭስ",tag:"ይከተሉ • ይማሩ • ይጫወቱ",emailPh:"ኢሜይልዎ",cta:"አሳውቁኝ",sending:"በመላክ ላይ…",ok:"እናመሰግናለን! ጉጉት ያሳውቅዎታል።",err:"ችግር ተፈጥሯል። እባክዎ እንደገና ይሞክሩ።",foot:"የሀሁ ግሩቭስ ብራንድ · የቅርስ ትምህርት፣ በለስላሳ መንገድ።",fine:"የጉጉት ዜና ብቻ። በማንኛውም ጊዜ መውጣት ይችላሉ።"}
 };
 let cur="en";
 function setLang(l){cur=T[l]?l:"en";const d=T[cur];document.documentElement.lang=cur;
@@ -112,7 +110,7 @@ let saved=null;try{saved=localStorage.getItem("gg-lang")}catch(e){}
 const nav=(navigator.language||"en").slice(0,2);setLang(saved||(T[nav]?nav:"en"));
 const f=document.getElementById("notify-form"),m=document.getElementById("form-msg");
 f.addEventListener("submit",async ev=>{ev.preventDefault();const btn=f.querySelector("button");btn.disabled=true;m.className="msg";m.textContent=T[cur].sending;
- try{const r=await fetch(f.action.replace("formsubmit.co/","formsubmit.co/ajax/"),{method:"POST",headers:{Accept:"application/json"},body:new FormData(f)});if(!r.ok)throw 0;
+ try{await fetch(f.action,{method:"POST",mode:"no-cors",body:new FormData(f)});
  m.className="msg ok";m.textContent=T[cur].ok;f.reset();document.getElementById("lang-field").value=cur}catch(e){m.className="msg err";m.textContent=T[cur].err}
  btn.disabled=false});
 </script>
