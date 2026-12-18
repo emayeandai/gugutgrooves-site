@@ -191,7 +191,7 @@
 </footer>
 
 <script>
-const SHOP={url:"PAYHIP_PRODUCT_URL",price:"$4.99"};
+const SHOP={url:"https://payhip.com/b/2F5a4",price:"$4.99"};
 const buy=document.getElementById("buy");document.getElementById("price").textContent=SHOP.price;
 if(/^https:\/\//.test(SHOP.url)){buy.href=SHOP.url}else{buy.removeAttribute("href");buy.removeAttribute("target");buy.classList.add("soon-btn");buy.querySelector("[data-i18n]").dataset.i18n="shopSoon"}
 const T={
