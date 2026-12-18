@@ -93,6 +93,17 @@
   .peek img:nth-child(1){transform:rotate(-3deg)} .peek img:nth-child(3){transform:rotate(3deg)}
   footer{background:var(--brown);color:var(--cream);opacity:1;padding:26px 24px 30px!important}
   footer svg{color:var(--cream)}
+  .shop-fan{border:0;background:none;padding:0;cursor:pointer;transition:transform .25s}
+  .shop-fan img{width:100%;height:auto;display:block}
+  .shop-fan:hover{transform:scale(1.02) rotate(-.5deg)}
+  .shop-fan:focus-visible{outline:2px solid var(--teal);outline-offset:6px;border-radius:8px}
+  .shop-actions{display:flex;gap:12px;flex-wrap:wrap;align-items:center}
+  .more{border:2px solid var(--red);background:transparent;color:var(--red);border-radius:999px;font:700 1rem Quicksand,"Noto Sans Ethiopic",sans-serif;padding:12px 24px;cursor:pointer}
+  .more:hover{background:#fff}
+  .shop-details{max-width:960px;margin:48px auto 0;display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:48px;align-items:start;background:#FFF7ED;border-radius:14px;padding:32px;box-shadow:0 10px 30px rgba(140,94,60,.12)}
+  .shop-details[hidden]{display:none}
+  .shop-in{grid-template-columns:minmax(0,1.15fr) minmax(0,1fr)}
+  @media (max-width:760px){.shop-details{grid-template-columns:1fr;padding:22px;gap:24px}}
   @media (max-width:760px){.shop-in{grid-template-columns:1fr;gap:32px}.shop-cover{max-width:360px;margin:0 auto}}
 </style>
 </head>
@@ -127,18 +138,27 @@
 <div class="band" aria-hidden="true"></div>
 <section class="shop" id="shop" aria-labelledby="shop-t">
   <div class="shop-in">
-    <div class="shop-cover"><picture><source srcset="assets/tibeb-coloring-book-cover.webp" type="image/webp"><img src="assets/tibeb-coloring-book-cover.jpg" width="640" height="828" loading="lazy" alt="Cover of the Tibeb Coloring Book by Gugut Grooves: a colorful Ethiopian tibeb mandala"></picture></div>
+    <button type="button" class="shop-fan" aria-controls="shop-details" aria-expanded="false"><img src="assets/tibeb-coloring-book-fan.webp" width="900" height="726" loading="lazy" alt="Tibeb Coloring Book by Gugut Grooves: the colorful cover with two sample pages behind it"></button>
     <div>
       <p class="kicker" data-i18n="shopKicker">New · Printable PDF</p>
       <h2 id="shop-t" data-i18n="shopTitle">Tibeb Coloring Book</h2>
       <p class="am-title" lang="am">የጥበብ ማቅለሚያ መጽሐፍ</p>
+      <p class="desc" data-i18n="shopShort">22 Ethiopian tibeb designs to color, for all ages.</p>
+      <div class="shop-actions">
+        <a class="buy" id="buy" href="#" target="_blank" rel="noopener"><span data-i18n="shopBuy">Buy now</span> · <span id="price"></span></a>
+        <button type="button" class="more" id="more" aria-controls="shop-details" aria-expanded="false" data-i18n="shopMore">See details</button>
+      </div>
+    </div>
+  </div>
+  <div class="shop-details" id="shop-details" hidden>
+    <div class="shop-cover"><picture><source srcset="assets/tibeb-coloring-book-cover.webp" type="image/webp"><img src="assets/tibeb-coloring-book-cover.jpg" width="640" height="828" loading="lazy" alt="Cover of the Tibeb Coloring Book"></picture></div>
+    <div>
       <p class="desc" data-i18n="shopDesc">22 original designs inspired by tibeb, the woven borders of the Ethiopian shemma: mandalas, crosses, church windows, shemma bands and tiles.</p>
       <ul>
         <li data-i18n="shopB1">22 designs, from relaxing to richly detailed</li>
         <li data-i18n="shopB2">Instant download in A4 and US Letter</li>
         <li data-i18n="shopB3">Print as many as you like at home or in class</li>
       </ul>
-      <a class="buy" id="buy" href="#" target="_blank" rel="noopener"><span data-i18n="shopBuy">Buy now</span> · <span id="price"></span></a>
       <p class="fine" data-i18n="shopFine">Secure checkout with Payhip. The PDF is emailed to you right away.</p>
       <div class="peek">
         <img src="assets/tibeb-page-mandala.webp" width="383" height="495" loading="lazy" alt="Sample page: tibeb flower mandala">
@@ -172,9 +192,9 @@ const SHOP={url:"PAYHIP_PRODUCT_URL",price:"$6.99"};
 const buy=document.getElementById("buy");document.getElementById("price").textContent=SHOP.price;
 if(/^https:\/\//.test(SHOP.url)){buy.href=SHOP.url}else{buy.removeAttribute("href");buy.removeAttribute("target");buy.classList.add("soon-btn");buy.querySelector("[data-i18n]").dataset.i18n="shopSoon"}
 const T={
- en:{soon:"Coming soon",name:"Gugut Grooves",tag:"Trace • Learn • Play",emailPh:"Your email",cta:"Notify Me",sending:"Sending…",ok:"Thank you! Gugut will let you know.",err:"Something went wrong. Please try again.",foot:"A Hahu Grooves brand · Heritage learning, made gentle.",fine:"Only Gugut news. Unsubscribe anytime.",shopLink:"New: Tibeb Coloring Book ↓",shopKicker:"New · Printable PDF",shopTitle:"Tibeb Coloring Book",shopDesc:"22 original designs inspired by tibeb, the woven borders of the Ethiopian shemma: mandalas, crosses, church windows, shemma bands and tiles.",shopB1:"22 designs, from relaxing to richly detailed",shopB2:"Instant download in A4 and US Letter",shopB3:"Print as many as you like at home or in class",shopBuy:"Buy now",shopSoon:"Available soon",shopFine:"Secure checkout with Payhip. The PDF is emailed to you right away."},
- pl:{soon:"Już wkrótce",name:"Gugut Grooves",tag:"Rysuj • Ucz się • Baw się",emailPh:"Twój e-mail",cta:"Powiadom mnie",sending:"Wysyłanie…",ok:"Dziękujemy! Gugut da Ci znać.",err:"Coś poszło nie tak. Spróbuj ponownie.",foot:"Marka Hahu Grooves · Nauka dziedzictwa, z czułością.",fine:"Tylko nowości od Guguta. Wypisz się w każdej chwili.",shopLink:"Nowość: kolorowanka Tibeb ↓",shopKicker:"Nowość · PDF do druku",shopTitle:"Kolorowanka Tibeb",shopDesc:"22 oryginalne wzory inspirowane tibebem, tkanymi bordiurami etiopskiej szammy: mandale, krzyże, okna kościelne, pasy szammy i kafelki.",shopB1:"22 wzory, od relaksujących po bardzo szczegółowe",shopB2:"Natychmiastowe pobranie w formacie A4 i US Letter",shopB3:"Drukuj, ile chcesz, w domu lub w klasie",shopBuy:"Kup teraz",shopSoon:"Dostępne wkrótce",shopFine:"Bezpieczna płatność przez Payhip. PDF od razu trafi na Twój e-mail."},
- am:{soon:"በቅርቡ",name:"ጉጉት ግሩቭስ",tag:"ይከተሉ • ይማሩ • ይጫወቱ",emailPh:"ኢሜይልዎ",cta:"አሳውቁኝ",sending:"በመላክ ላይ…",ok:"እናመሰግናለን! ጉጉት ያሳውቅዎታል።",err:"ችግር ተፈጥሯል። እባክዎ እንደገና ይሞክሩ።",foot:"የሀሁ ግሩቭስ ብራንድ · የቅርስ ትምህርት፣ በለስላሳ መንገድ።",fine:"የጉጉት ዜና ብቻ። በማንኛውም ጊዜ መውጣት ይችላሉ።",shopLink:"አዲስ፦ የጥበብ ማቅለሚያ መጽሐፍ ↓",shopKicker:"አዲስ · ሊታተም የሚችል PDF",shopTitle:"የጥበብ ማቅለሚያ መጽሐፍ",shopDesc:"በኢትዮጵያ ሸማ ጥበብ የተነሳሱ 22 ኦሪጅናል ንድፎች፦ ማንዳላዎች፣ መስቀሎች፣ የቤተ ክርስቲያን መስኮቶች፣ የሸማ ጥለቶች እና ሰቆች።",shopB1:"ከቀላል እስከ ዝርዝር 22 ንድፎች",shopB2:"በA4 እና US Letter ወዲያውኑ ያውርዱ",shopB3:"በቤት ወይም በክፍል የፈለጉትን ያህል ያትሙ",shopBuy:"አሁን ይግዙ",shopSoon:"በቅርቡ ይገኛል",shopFine:"በPayhip ደህንነቱ የተጠበቀ ክፍያ። PDF ወዲያውኑ በኢሜይል ይላክልዎታል።"}
+ en:{soon:"Coming soon",name:"Gugut Grooves",tag:"Trace • Learn • Play",emailPh:"Your email",cta:"Notify Me",sending:"Sending…",ok:"Thank you! Gugut will let you know.",err:"Something went wrong. Please try again.",foot:"A Hahu Grooves brand · Heritage learning, made gentle.",fine:"Only Gugut news. Unsubscribe anytime.",shopLink:"New: Tibeb Coloring Book ↓",shopKicker:"New · Printable PDF",shopTitle:"Tibeb Coloring Book",shopDesc:"22 original designs inspired by tibeb, the woven borders of the Ethiopian shemma: mandalas, crosses, church windows, shemma bands and tiles.",shopB1:"22 designs, from relaxing to richly detailed",shopB2:"Instant download in A4 and US Letter",shopB3:"Print as many as you like at home or in class",shopBuy:"Buy now",shopSoon:"Available soon",shopMore:"See details",shopLess:"Hide details",shopShort:"22 Ethiopian tibeb designs to color, for all ages.",shopFine:"Secure checkout with Payhip. The PDF is emailed to you right away."},
+ pl:{soon:"Już wkrótce",name:"Gugut Grooves",tag:"Rysuj • Ucz się • Baw się",emailPh:"Twój e-mail",cta:"Powiadom mnie",sending:"Wysyłanie…",ok:"Dziękujemy! Gugut da Ci znać.",err:"Coś poszło nie tak. Spróbuj ponownie.",foot:"Marka Hahu Grooves · Nauka dziedzictwa, z czułością.",fine:"Tylko nowości od Guguta. Wypisz się w każdej chwili.",shopLink:"Nowość: kolorowanka Tibeb ↓",shopKicker:"Nowość · PDF do druku",shopTitle:"Kolorowanka Tibeb",shopDesc:"22 oryginalne wzory inspirowane tibebem, tkanymi bordiurami etiopskiej szammy: mandale, krzyże, okna kościelne, pasy szammy i kafelki.",shopB1:"22 wzory, od relaksujących po bardzo szczegółowe",shopB2:"Natychmiastowe pobranie w formacie A4 i US Letter",shopB3:"Drukuj, ile chcesz, w domu lub w klasie",shopBuy:"Kup teraz",shopSoon:"Dostępne wkrótce",shopMore:"Zobacz szczegóły",shopLess:"Ukryj szczegóły",shopShort:"22 etiopskie wzory tibeb do kolorowania, dla każdego wieku.",shopFine:"Bezpieczna płatność przez Payhip. PDF od razu trafi na Twój e-mail."},
+ am:{soon:"በቅርቡ",name:"ጉጉት ግሩቭስ",tag:"ይከተሉ • ይማሩ • ይጫወቱ",emailPh:"ኢሜይልዎ",cta:"አሳውቁኝ",sending:"በመላክ ላይ…",ok:"እናመሰግናለን! ጉጉት ያሳውቅዎታል።",err:"ችግር ተፈጥሯል። እባክዎ እንደገና ይሞክሩ።",foot:"የሀሁ ግሩቭስ ብራንድ · የቅርስ ትምህርት፣ በለስላሳ መንገድ።",fine:"የጉጉት ዜና ብቻ። በማንኛውም ጊዜ መውጣት ይችላሉ።",shopLink:"አዲስ፦ የጥበብ ማቅለሚያ መጽሐፍ ↓",shopKicker:"አዲስ · ሊታተም የሚችል PDF",shopTitle:"የጥበብ ማቅለሚያ መጽሐፍ",shopDesc:"በኢትዮጵያ ሸማ ጥበብ የተነሳሱ 22 ኦሪጅናል ንድፎች፦ ማንዳላዎች፣ መስቀሎች፣ የቤተ ክርስቲያን መስኮቶች፣ የሸማ ጥለቶች እና ሰቆች።",shopB1:"ከቀላል እስከ ዝርዝር 22 ንድፎች",shopB2:"በA4 እና US Letter ወዲያውኑ ያውርዱ",shopB3:"በቤት ወይም በክፍል የፈለጉትን ያህል ያትሙ",shopBuy:"አሁን ይግዙ",shopSoon:"በቅርቡ ይገኛል",shopMore:"ዝርዝር ይመልከቱ",shopLess:"ዝርዝር ደብቅ",shopShort:"ለሁሉም ዕድሜ የሚሆኑ 22 የኢትዮጵያ ጥበብ ንድፎች።",shopFine:"በPayhip ደህንነቱ የተጠበቀ ክፍያ። PDF ወዲያውኑ በኢሜይል ይላክልዎታል።"}
 };
 let cur="en";
 function setLang(l){cur=T[l]?l:"en";const d=T[cur];document.documentElement.lang=cur;
@@ -185,6 +205,11 @@ function setLang(l){cur=T[l]?l:"en";const d=T[cur];document.documentElement.lang
 document.querySelectorAll(".lang button").forEach(b=>b.addEventListener("click",()=>setLang(b.dataset.lang)));
 let saved=null;try{saved=localStorage.getItem("gg-lang")}catch(e){}
 const nav=(navigator.language||"en").slice(0,2);setLang(saved||(T[nav]?nav:"en"));
+const det=document.getElementById("shop-details");
+function toggleShop(){const open=det.hidden;det.hidden=!open;document.querySelectorAll('[aria-controls="shop-details"]').forEach(b=>b.setAttribute("aria-expanded",open));
+ const mb=document.getElementById("more");mb.dataset.i18n=open?"shopLess":"shopMore";mb.textContent=T[cur][mb.dataset.i18n];if(open)det.scrollIntoView({behavior:"smooth",block:"start"})}
+document.querySelectorAll('[aria-controls="shop-details"]').forEach(b=>b.addEventListener("click",toggleShop));
+if(location.hash==="#shop-details")toggleShop();
 const f=document.getElementById("notify-form"),m=document.getElementById("form-msg");
 f.addEventListener("submit",async ev=>{ev.preventDefault();const btn=f.querySelector("button");btn.disabled=true;m.className="msg";m.textContent=T[cur].sending;
  try{await fetch(f.action,{method:"POST",mode:"no-cors",body:new FormData(f)});
