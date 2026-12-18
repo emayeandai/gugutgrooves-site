@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>About the founder | Hahu Grooves &amp; Gugut Grooves</title>
+<meta name="description" content="Meet Hiwote Reta, founder of Hahu Grooves and Gugut Grooves: heritage learning, made gentle.">
+<meta property="og:title" content="About the founder | Hahu Grooves &amp; Gugut Grooves">
+<meta property="og:description" content="Meet Hiwote Reta, founder of Hahu Grooves and Gugut Grooves.">
+<meta property="og:url" content="https://gugutgrooves.com/about/">
+<meta property="og:image" content="https://gugutgrooves.com/assets/gugut.jpg">
+<meta name="theme-color" content="#FFF7ED">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@500;700&family=Nunito:wght@400;600;700&family=Noto+Sans+Ethiopic:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/sub.css">
+<style>
+.about{max-width:920px;margin:0 auto;padding:34px 24px 60px;display:flex;flex-direction:column;gap:34px;flex:1}
+.founder{display:grid;grid-template-columns:300px 1fr;gap:38px;align-items:center}
+.portrait{position:relative;width:300px;aspect-ratio:1;display:grid;place-items:center}
+.portrait .ring{position:absolute;inset:0;background:url(../assets/tibeb-mandala.webp) center/contain no-repeat;animation:spin 160s linear infinite}
+.portrait .photo{position:relative;width:64%;aspect-ratio:1;border-radius:50%;overflow:hidden;background:#EBD8BE;box-shadow:0 0 0 8px #fff,0 18px 40px rgba(140,94,60,.25);display:grid;place-items:center;color:var(--brown);font-weight:700;text-align:center;font-size:.9rem}
+.portrait .photo img{width:100%;height:100%;object-fit:cover}
+@keyframes spin{to{transform:rotate(360deg)}}
+@media (prefers-reduced-motion:reduce){.portrait .ring{animation:none}}
+.founder h2{font-family:Quicksand,"Noto Sans Ethiopic",sans-serif;font-size:2rem;color:var(--brown);line-height:1.15}
+.founder .role{color:#B03A2E;font-weight:700;letter-spacing:.04em;margin:6px 0 16px}
+.founder p,.story p{line-height:1.7;margin-bottom:12px}
+.story{background:#fff;border-radius:18px;padding:28px 30px;box-shadow:0 12px 30px rgba(140,94,60,.12)}
+.story h3,.family h3{font-family:Quicksand,"Noto Sans Ethiopic",sans-serif;color:var(--brown);font-size:1.35rem;margin-bottom:12px}
+.story blockquote{border-left:4px solid #B03A2E;padding:4px 0 4px 16px;margin:14px 0 4px;font-style:italic;color:var(--brown)}
+.family{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.fam{background:#fff;border-radius:18px;padding:22px 24px;box-shadow:0 12px 30px rgba(140,94,60,.12);display:flex;gap:16px;align-items:flex-start}
+.fam img{width:64px;height:64px;flex:none;border-radius:50%;object-fit:cover;background:#F3E6D4}
+.fam h4{font-family:Quicksand,sans-serif;color:var(--brown);font-size:1.1rem;margin-bottom:4px}
+.fam p{font-size:.93rem;line-height:1.55}
+.fam .k{font-size:.72rem;letter-spacing:.2em;text-transform:uppercase;font-weight:700;color:var(--teal,#3E7C78)}
+@media (max-width:760px){.founder{grid-template-columns:1fr;justify-items:center;text-align:center}.portrait{width:min(280px,80vw)}.family{grid-template-columns:1fr}}
+</style>
+</head>
+<body class="about-page">
+<div class="band" aria-hidden="true"></div>
+<header>
+  <a class="brand" href="../"><img src="../assets/gugut.webp" alt="" width="40" height="40">Gugut Grooves</a>
+  <nav class="tlp" aria-label="Sections">
+    <a class="t" href="../trace/" data-i18n="trace">Trace</a>
+    <a class="l" href="../learn/" data-i18n="learn">Learn</a>
+    <a class="p" href="../play/" data-i18n="play">Play</a>
+  </nav>
+  <div class="lang" role="group" aria-label="Language">
+    <button type="button" data-lang="en" aria-pressed="true">EN</button>
+    <button type="button" data-lang="pl" aria-pressed="false">PL</button>
+    <button type="button" data-lang="am" aria-pressed="false">አማ</button>
+  </div>
+</header>
+<section class="hero">
+  <h1 data-i18n="h1">Meet the founder</h1>
+  <p data-i18n="sub">The heart behind Hahu Grooves and Gugut Grooves.</p>
+</section>
+<main class="about">
+  <section class="founder">
+    <div class="portrait"><div class="ring" aria-hidden="true"></div><div class="photo" id="photo">Your photo<br>here</div></div>
+    <div>
+      <h2>Hiwote Reta</h2>
+      <p class="role" data-i18n="role">Founder of Hahu Grooves &amp; Gugut Grooves</p>
+      <p data-i18n="p1">Hi, I'm Hiwote. I started Hahu Grooves so that children growing up far from Ethiopia can still feel at home in Amharic, in our letters, our stories and our patterns.</p>
+      <p data-i18n="p2">Gugut, our little owl, is the friend who makes that learning gentle: tracing the fidel, coloring tibeb and playing in three languages, Amharic, English and Polish.</p>
+    </div>
+  </section>
+  <section class="story">
+    <h3 data-i18n="sh">How it started</h3>
+    <p data-i18n="s1">[Your story here: the moment you knew this was needed. For example, a child asking what a letter means, or searching for Amharic books and finding very few.]</p>
+    <p data-i18n="s2">[What heritage means to you, and why the fidel, tibeb and the shemma are at the heart of every product.]</p>
+    <blockquote data-i18n="q">Heritage learning, made gentle. One groove at a time.</blockquote>
+  </section>
+  <section>
+    <div class="family">
+      <div class="fam"><img src="../assets/hahu-seal.svg" alt=""><div><span class="k" data-i18n="k1">The publisher</span><h4>Hahu Grooves</h4><p data-i18n="f1">A heritage-rooted educational publishing house, home to all our Amharic learning products.</p></div></div>
+      <div class="fam"><img src="../assets/gugut.webp" alt=""><div><span class="k" data-i18n="k2">For little learners</span><h4>Gugut Grooves</h4><p data-i18n="f2">Our character brand for children: trace, learn and play with Gugut the owl.</p></div></div>
+    </div>
+  </section>
+</main>
+<div class="band" aria-hidden="true"></div>
+<footer><span data-i18n="foot">© 2026 Gugut Grooves · A Hahu Grooves brand</span> · <a href="../about/" style="color:inherit;font-weight:700">About the founder</a></footer>
+<script>window.PAGE_T={"en":{}};</script>
+<script src="../assets/sub.js"></script>
+</body>
+</html>
