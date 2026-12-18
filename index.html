@@ -79,17 +79,17 @@
   .owl-wrap .owl{position:relative;margin:0}
   @keyframes spin{to{transform:rotate(360deg)}}
   /* Gugut pop-out (3D) */
-  .pop{--d:min(260px,62vw);position:relative;width:var(--d);height:var(--d);transform:perspective(900px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));transition:transform .25s ease-out}
+  .pop{--d:min(260px,62vw);position:relative;width:var(--d);height:var(--d);}
   .pop .disc{position:absolute;inset:0;border-radius:50%;overflow:hidden;background:radial-gradient(circle at 50% 30%,#FBF1E3 0,#EBD8BE 55%,#D9BF9C 100%);box-shadow:0 0 0 10px #fff,0 0 0 11px #F0E2D0,0 26px 50px rgba(140,94,60,.25),inset 0 -22px 34px rgba(140,94,60,.28)}
   .pop img{position:absolute;left:4%;top:-30%;width:92%;height:auto;animation:bob 5s ease-in-out infinite}
   .pop .g-body{filter:drop-shadow(0 6px 8px rgba(90,50,20,.25))}
   .pop .g-head{z-index:2;-webkit-mask-image:linear-gradient(to bottom,#000 39%,transparent 45%);mask-image:linear-gradient(to bottom,#000 39%,transparent 45%);filter:drop-shadow(0 12px 10px rgba(70,35,10,.38))}
   .pop .disc img{left:4%;top:-30%}
   .pop img{transition:transform .45s cubic-bezier(.3,1.5,.5,1),filter .45s}
-  .hop .owl-wrap:hover .pop img{transform:translateY(-16px) scale(1.05)}
-  .hop .owl-wrap:hover .pop .g-head{filter:drop-shadow(0 22px 16px rgba(70,35,10,.45))}
+  .owl-wrap:hover .pop img{transform:translateY(-16px) scale(1.05)}
+  .owl-wrap:hover .pop .g-head{filter:drop-shadow(0 22px 16px rgba(70,35,10,.45))}
   @keyframes bob{0%,100%{translate:0 0}50%{translate:0 -6px}}
-  @media (prefers-reduced-motion:reduce){.pop img{animation:none}.pop{transition:none}}
+  @media (prefers-reduced-motion:reduce){.pop img{animation:none;transition:none}}
   @media (prefers-reduced-motion:reduce){.owl-wrap .ring{animation:none}}
   .owl-wrap{padding:calc((min(430px,92vw) - min(260px,62vw))/2) 0}
   .tag.tlp{font-weight:700;color:#C9B3A0}
@@ -229,11 +229,6 @@ f.addEventListener("submit",async ev=>{ev.preventDefault();const btn=f.querySele
  try{await fetch(f.action,{method:"POST",mode:"no-cors",body:new FormData(f)});
  m.className="msg ok";m.textContent=T[cur].ok;f.reset();document.getElementById("lang-field").value=cur}catch(e){m.className="msg err";m.textContent=T[cur].err}
  btn.disabled=false});
-</script>
-<script>
-(function(){var p=document.getElementById("pop");if(!p||matchMedia("(prefers-reduced-motion:reduce)").matches)return;
-if(document.body.classList.contains("hop"))return;var w=p.parentElement;w.addEventListener("pointermove",function(e){var r=p.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;p.style.setProperty("--ry",(x*14).toFixed(1)+"deg");p.style.setProperty("--rx",(-y*14).toFixed(1)+"deg")});
-w.addEventListener("pointerleave",function(){p.style.setProperty("--ry","0deg");p.style.setProperty("--rx","0deg")})})();
 </script>
 </body>
 </html>
