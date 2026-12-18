@@ -1,7 +1,7 @@
 const COMMON={
- en:{trace:"Trace",learn:"Learn",play:"Play",soon:"Coming soon",notify:"Notify me",foot:"© 2026 Gugut Grooves · A Hahu Grooves brand"},
- pl:{trace:"Rysuj",learn:"Ucz się",play:"Baw się",soon:"Już wkrótce",notify:"Powiadom mnie",foot:"© 2026 Gugut Grooves · Marka Hahu Grooves"},
- am:{trace:"ይከተሉ",learn:"ይማሩ",play:"ይጫወቱ",soon:"በቅርቡ",notify:"አሳውቁኝ",foot:"© 2026 ጉጉት ግሩቭስ · የሀሁ ግሩቭስ ብራንድ"}
+ en:{trace:"Trace",learn:"Learn",play:"Play",soon:"Coming soon",notify:"Notify me",foot:"© 2026 Gugut Grooves · A Hahu Grooves brand",about:"About the creator"},
+ pl:{trace:"Rysuj",learn:"Ucz się",play:"Baw się",soon:"Już wkrótce",notify:"Powiadom mnie",foot:"© 2026 Gugut Grooves · Marka Hahu Grooves",about:"O twórczyni"},
+ am:{trace:"ይከተሉ",learn:"ይማሩ",play:"ይጫወቱ",soon:"በቅርቡ",notify:"አሳውቁኝ",foot:"© 2026 ጉጉት ግሩቭስ · የሀሁ ግሩቭስ ብራንድ",about:"ስለ ፈጣሪዋ"}
 };
 let cur="en";
 function setLang(l){cur=COMMON[l]?l:"en";const d=Object.assign({},COMMON[cur],(window.PAGE_T||{})[cur]||{});document.documentElement.lang=cur;
