@@ -35,3 +35,7 @@ body.trace .hero h1{color:var(--red)} body.learn .hero h1{color:#3E7C78} body.pl
 footer{background:var(--brown);color:var(--cream);display:flex;align-items:center;justify-content:center;gap:10px;padding:24px;font-size:.8rem;flex-wrap:wrap}
 footer img{width:34px;height:34px;filter:invert(1) brightness(2)}
 @media (max-width:560px){header{justify-content:center}}
+
+.card.wide{grid-column:1/-1;max-width:760px;justify-self:center;width:100%}
+.card .pic.full{padding:0;min-height:0}
+.card .pic.full img{width:100%;max-height:none}
